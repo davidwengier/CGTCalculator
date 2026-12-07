@@ -28,8 +28,14 @@
             return;
         }
 
-        await JS.InvokeVoidAsync("cgtPageTopBar.init", _id, _element);
-        _initialized = true;
+        try
+        {
+            await JS.InvokeVoidAsync("cgtPageTopBar.init", _id, _element);
+            _initialized = true;
+        }
+        catch (JSDisconnectedException)
+        {
+        }
     }
 
     public async ValueTask DisposeAsync()
